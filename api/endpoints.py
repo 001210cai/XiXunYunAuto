@@ -1,5 +1,6 @@
 # 这个模块集中维护习讯云接口的静态定义。
 # 请求方法、接口地址、默认请求头和请求体类型都只在这里声明，业务层只负责读取结果。
+# 【已适配西京学院私有化部署】所有接口基地址均指向 sxgl.xijing.edu.cn/xxapi
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -39,8 +40,8 @@ FORM_POST_HEADERS = {
     # 表单类 POST 接口会在默认移动端请求头基础上追加内容类型和来源页信息。
     **MOBILE_DEFAULT_HEADERS,
     "Content-Type": "application/x-www-form-urlencoded",
-    "Origin": "https://api.xixunyun.com",
-    "Referer": "https://api.xixunyun.com/",
+    "Origin": "https://sxgl.xijing.edu.cn",
+    "Referer": "https://sxgl.xijing.edu.cn/",
 }
 
 
@@ -48,7 +49,7 @@ SCHOOL_MAP_ENDPOINT = EndpointDefinition(
     # 这个接口用于根据学校名称获取学校 ID 列表。
     name="获取学校 ID 接口",
     method="GET",
-    url="https://api.xixunyun.com/login/schoolmap",
+    url="https://sxgl.xijing.edu.cn/xxapi/login/schoolmap",
     body_type="none",
     headers=MOBILE_DEFAULT_HEADERS,
 )
@@ -58,7 +59,7 @@ LOGIN_ENDPOINT = EndpointDefinition(
     # 这个接口用于账号密码登录，并返回 token 和用户资料。
     name="账号登录接口",
     method="POST",
-    url="https://api.xixunyun.com/login/api",
+    url="https://sxgl.xijing.edu.cn/xxapi/login/api",
     body_type="form",
     headers=FORM_POST_HEADERS,
 )
@@ -68,7 +69,7 @@ SIGN_HOME_ENDPOINT = EndpointDefinition(
     # 这个接口用于查询当前签到状态、本月签到记录和签到资源信息。
     name="签到查询接口",
     method="GET",
-    url="https://api.xixunyun.com/signin40/homepage",
+    url="https://sxgl.xijing.edu.cn/xxapi/signin40/homepage",
     body_type="none",
     headers=MOBILE_DEFAULT_HEADERS,
 )
@@ -78,7 +79,7 @@ SIGN_SUBMIT_ENDPOINT = EndpointDefinition(
     # 这个接口用于提交签到请求。
     name="发起签到接口",
     method="POST",
-    url="https://api.xixunyun.com/signin_rsa",
+    url="https://sxgl.xijing.edu.cn/xxapi/signin_rsa",
     body_type="form",
     headers=FORM_POST_HEADERS,
 )
