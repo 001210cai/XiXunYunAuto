@@ -12,6 +12,8 @@ on:
   schedule:
     - cron: "0 8 * * *"
       timezone: "Asia/Shanghai"
+    - cron: "0 10 * * *"
+      timezone: "Asia/Shanghai"
 
   # 手动运行时提供强制推送开关，用来决定重复签到结果是否也发送通知。
   workflow_dispatch:
